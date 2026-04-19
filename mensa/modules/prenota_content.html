@@ -1,0 +1,17 @@
+<div id="step-1">
+    <h3 class="text-xl font-bold mb-4 text-center">Passo 1: Scansiona il tuo QR Code</h3>
+    <div class="scanner-container"><div id="qr-reader-prenota"></div></div>
+    <p class="text-center text-gray-500 mt-2">Posiziona il QR Code davanti alla fotocamera</p>
+    <div class="relative my-4 max-w-[500px] mx-auto"><div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-300"></div></div><div class="relative flex justify-center text-sm"><span class="px-2 bg-white text-gray-500">oppure</span></div></div>
+    <div class="flex-input"><input type="text" id="cf-manuale" placeholder="Inserisci codice fiscale manualmente" maxlength="16"><button onclick="verificaPersonaleManuale()">Cerca</button></div>
+</div>
+<div id="step-2" style="display:none;">
+    <div id="user-info" class="user-card"></div>
+    <div id="orario-info" class="orario-info"></div>
+    <h3 class="text-xl font-bold mb-4 text-center">Seleziona i giorni (max 15 giorni)</h3>
+    <div id="days-container" class="days-selector" style="max-width: 500px; margin: 0 auto;"></div>
+    <div class="tipo-pasto-buttons"><button onclick="setTipoPasto('pranzo')" id="btn-pranzo" class="btn-tipo-pasto active">🍝 Pranzo (12:00-14:00)</button><button onclick="setTipoPasto('cena')" id="btn-cena" class="btn-tipo-pasto inactive">🍲 Cena (19:00-21:00)</button></div>
+    <button onclick="confermaPrenotazioni()" class="btn-primary">✅ Conferma Nuove Prenotazioni</button>
+    <div class="mt-4 p-3 bg-gray-100 rounded-lg" style="max-width: 500px; margin: 10px auto;"><p class="text-sm text-gray-600 font-semibold mb-2">🗑️ Annulla prenotazioni esistenti:</p><div id="prenotazioni-list" class="space-y-2 max-h-40 overflow-y-auto"></div></div>
+    <button onclick="resetPrenota()" class="btn-outline">🔄 Nuova scansione</button>
+</div>

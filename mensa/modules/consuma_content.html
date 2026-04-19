@@ -1,0 +1,16 @@
+<div id="step-1">
+    <h3 class="text-xl font-bold mb-4 text-center">🍽️ Ingresso Mensa</h3>
+    <div id="orario-info" class="text-center mb-4"><div class="timer-display" id="orario-corrente"></div></div>
+    <div class="scanner-container"><div id="qr-reader-consuma"></div></div>
+    <p class="text-center text-gray-500 mt-2">Posiziona il QR Code davanti alla fotocamera</p>
+    <div class="relative my-4 max-w-[500px] mx-auto"><div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-300"></div></div><div class="relative flex justify-center text-sm"><span class="px-2 bg-white text-gray-500">oppure</span></div></div>
+    <div class="flex-input"><input type="text" id="cf-manuale" placeholder="Inserisci codice fiscale manualmente" maxlength="16"><button onclick="verificaPersonaleManuale()">Cerca</button></div>
+</div>
+<div id="step-2" style="display:none;">
+    <div id="user-info" class="user-card"></div>
+    <div id="override-indicator" class="hidden mb-4 p-3 bg-yellow-100 border-l-4 border-yellow-600 rounded"><p class="text-yellow-800 font-semibold">🔓 MODALITÀ OPERATORE</p><p class="text-yellow-700 text-sm">Nessuna prenotazione trovata. Inserisci il codice abilitante per autorizzare.</p></div>
+    <div class="form-group" style="max-width:500px;margin:0 auto 15px auto"><label class="block font-semibold mb-2">🔑 Codice Abilitante</label><input type="text" id="codice-abilitante" placeholder="Inserisci codice abilitante" class="w-full border-2 rounded-lg p-2 uppercase" autocomplete="off"><p class="text-xs text-gray-500 mt-1">Codice: <strong>MENSA2026</strong></p></div>
+    <div id="pasto-corrente-info" class="text-center text-sm text-gray-500 mb-4"></div>
+    <button onclick="confermaConsumazione()" id="btn-consuma" class="btn-primary">✅ CONSUMA E REGISTRA INGRESSO</button>
+    <button onclick="resetConsuma()" class="btn-outline mt-4">🔄 Nuova scansione</button>
+</div>

@@ -1,0 +1,381 @@
+/* ============================================
+   PIEMONTE CAVALLERIA - STILE COMPLETO
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    background: #1a1a2e;
+    min-height: 100vh;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+    background: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo { display: flex; align-items: center; gap: 0.75rem; }
+.logo-icon { font-size: 2.5rem; }
+.logo h1 { font-size: 1.5rem; font-weight: bold; color: #8B0000; }
+.logo p { font-size: 0.75rem; color: #6b7280; }
+
+.nav-buttons { display: flex; gap: 1rem; }
+.btn-nav {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-prenota { background: #8B0000; color: white; }
+.btn-prenota:hover { background: #6B0000; transform: scale(1.02); }
+.btn-consuma { background: #2d3748; color: white; }
+.btn-consuma:hover { background: #1a202c; transform: scale(1.02); }
+.btn-area-riservata { background: transparent; border: 2px solid #8B0000; color: #8B0000; }
+.btn-area-riservata:hover { background: #8B0000; color: white; }
+
+/* ========== HERO ========== */
+.hero {
+    background: linear-gradient(135deg, #8B0000 0%, #5a0000 100%);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+.hero-icon { font-size: 4rem; margin-bottom: 1rem; }
+.hero h1 { font-size: 2.5rem; font-weight: bold; margin-bottom: 0.5rem; }
+.hero p { font-size: 1.25rem; opacity: 0.9; }
+
+/* ========== MODAL FULLSCREEN ========== */
+.modal-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+}
+.modal-fullscreen.active { display: flex; }
+
+.modal-header {
+    background: linear-gradient(135deg, #8B0000 0%, #5a0000 100%);
+    color: white;
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.modal-header h2 { font-size: 1.5rem; font-weight: bold; }
+
+.modal-content {
+    flex: 1;
+    padding: 2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 1.875rem;
+    cursor: pointer;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+.close-btn:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.05); }
+
+/* ========== SCANNER QR ========== */
+.scanner-container {
+    background: #000;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    width: 100%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    min-height: 400px;
+}
+#qr-reader-prenota, #qr-reader-consuma {
+    width: 100%;
+    min-height: 400px;
+}
+#qr-reader-prenota video, #qr-reader-consuma video {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: cover;
+}
+
+/* ========== GIORNI SELEZIONE ========== */
+.days-selector {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (max-width: 700px) {
+    .days-selector { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 500px) {
+    .days-selector { grid-template-columns: repeat(3, 1fr); }
+}
+
+.day-checkbox {
+    background: #f0f0f0;
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+.day-checkbox.selected { background: #8B0000; color: white; border-color: #D4AF37; }
+.day-checkbox.disabled { background: #ddd; color: #999; cursor: not-allowed; opacity: 0.6; }
+.day-checkbox.weekend { background: #ffe5e5; }
+.day-checkbox input { display: none; }
+
+/* ========== BOTTONI ========== */
+.btn-primary {
+    background: linear-gradient(135deg, #8B0000, #5a0000);
+    color: white;
+    padding: 0.9375rem;
+    border: none;
+    border-radius: 3.125rem;
+    font-size: 1.125rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: 0.625rem auto;
+}
+.btn-outline {
+    background: transparent;
+    border: 2px solid #8B0000;
+    color: #8B0000;
+    padding: 0.75rem;
+    border-radius: 3.125rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: 0.625rem auto;
+}
+.btn-warning {
+    background: #f59e0b;
+    color: white;
+    padding: 0.9375rem;
+    border: none;
+    border-radius: 3.125rem;
+    font-size: 1.125rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: 0.625rem auto;
+}
+
+/* ========== CARD UTENTE ========== */
+.user-card {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ========== TIPO PASTO BUTTONS ========== */
+.tipo-pasto-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.btn-tipo-pasto {
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    font-weight: bold;
+    border: 2px solid #e2e8f0;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.btn-tipo-pasto.active { border-color: #8B0000; color: #8B0000; }
+.btn-tipo-pasto.inactive { border-color: #e2e8f0; color: #9ca3af; }
+
+/* ========== BANNER CENTRALE ========== */
+.center-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    min-width: 320px;
+    max-width: 500px;
+    width: 90%;
+    animation: slideIn 0.4s ease-out;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+@keyframes slideIn {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes fadeOut {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    to { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
+}
+.center-banner.fade-out { animation: fadeOut 0.3s ease-in forwards; }
+
+.banner-success { background: linear-gradient(135deg, #28a745, #20c997); color: white; }
+.banner-error { background: linear-gradient(135deg, #dc3545, #c82333); color: white; }
+.banner-warning { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+
+.banner-content { padding: 1.5rem; text-align: center; }
+.banner-icon { font-size: 3.5rem; margin-bottom: 0.625rem; }
+.banner-title { font-size: 1.5rem; font-weight: bold; margin-bottom: 0.625rem; }
+.banner-message { font-size: 1rem; margin-bottom: 0.9375rem; line-height: 1.4; white-space: pre-line; }
+.banner-details { background: rgba(255, 255, 255, 0.2); border-radius: 1rem; padding: 0.75rem; margin: 0.625rem 0; font-size: 0.875rem; }
+.banner-close { background: rgba(255, 255, 255, 0.2); border: none; color: white; padding: 0.5rem 1.25rem; border-radius: 1.875rem; cursor: pointer; margin-top: 0.625rem; }
+.overlay-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    animation: fadeIn 0.3s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ========== ALTRI ELEMENTI ========== */
+.orario-info {
+    background: #e8f0fe;
+    padding: 0.625rem;
+    border-radius: 0.625rem;
+    margin-bottom: 0.9375rem;
+    font-size: 0.875rem;
+    text-align: center;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.orario-info.warning { background: #fff3cd; color: #856404; }
+
+.flex-input {
+    display: flex;
+    gap: 10px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.flex-input input { flex: 1; border: 2px solid #e2e8f0; border-radius: 0.5rem; padding: 0.5rem; text-align: center; text-transform: uppercase; }
+.flex-input button { background: #6b7280; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; }
+
+.override-indicator { max-width: 500px; margin: 10px auto; }
+.hidden { display: none; }
+
+.pasto-indicator {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+.pasto-colazione { background: #fef3c7; color: #d97706; }
+.pasto-pranzo { background: #fee2e2; color: #dc2626; }
+.pasto-cena { background: #dbeafe; color: #2563eb; }
+
+.timer-display {
+    font-family: monospace;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.badge-prenotato {
+    display: inline-block;
+    background: #fef3c7;
+    color: #d97706;
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-top: 4px;
+}
+
+.footer {
+    background: #1f2937;
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 3rem;
+}
+.footer p { font-size: 0.875rem; opacity: 0.75; }
+.footer p:first-child { margin-bottom: 0.5rem; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .navbar-container { flex-direction: column; text-align: center; }
+    .hero h1 { font-size: 1.75rem; }
+    .hero p { font-size: 1rem; }
+    .modal-content { padding: 1rem; }
+    .nav-buttons { flex-direction: column; width: 100%; }
+    .btn-nav { text-align: center; }
+    .tipo-pasto-buttons { flex-direction: column; }
+    .scanner-container { max-width: 100%; min-height: 350px; }
+    #qr-reader-prenota, #qr-reader-consuma { min-height: 350px; }
+}
